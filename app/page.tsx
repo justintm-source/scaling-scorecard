@@ -1,65 +1,138 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen flex flex-col">
+      {/* Top nav */}
+      <header className="w-full border-b border-border">
+        <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div className="text-sm font-mono tracking-tight">
+            <span className="text-foreground">justin</span>
+            <span className="text-accent">scales</span>
+          </div>
+          <Link
+            href="/scorecard"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Start →
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="flex-1 flex items-center">
+        <div className="max-w-3xl mx-auto px-6 py-20 md:py-28">
+          <div className="text-xs font-mono uppercase tracking-widest text-accent mb-6">
+            The Bottleneck Scorecard
+          </div>
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
+            Find the bottleneck holding your service business back.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+            20 questions. 5 minutes. See which of 10 areas is blocking
+            your growth and what to fix first, based on your revenue stage.
           </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row gap-3">
+            <Link
+              href="/scorecard"
+              className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3.5 rounded-md font-medium hover:opacity-90 transition-opacity"
+            >
+              Start the Scorecard
+            </Link>
+            <div className="inline-flex items-center px-2 text-sm text-muted-foreground">
+              Free. No signup until your results are ready.
+            </div>
+          </div>
+
+          {/* What you get */}
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-px bg-border rounded-lg overflow-hidden">
+            {[
+              {
+                t: "01",
+                h: "Your weakest pillar",
+                p: "Score 10 operational areas across Get Clients, Keep Clients, and Run the Business.",
+              },
+              {
+                t: "02",
+                h: "Stage-weighted diagnosis",
+                p: "A broken pillar at $100K looks different than $2M. Results adjust to your revenue stage.",
+              },
+              {
+                t: "03",
+                h: "The first move to fix it",
+                p: "Top 3 fixes ranked by what actually moves the business next, not generic advice.",
+              },
+            ].map((card) => (
+              <div key={card.t} className="bg-background p-6">
+                <div className="font-mono text-xs text-accent mb-3">
+                  {card.t}
+                </div>
+                <h3 className="text-base font-semibold mb-2">{card.h}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {card.p}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* The 10 areas */}
+          <div className="mt-16">
+            <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              The 10 areas you'll score
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <div className="text-xs uppercase tracking-wider text-accent mb-2">
+                  Get Clients
+                </div>
+                <ul className="space-y-1.5 text-sm text-foreground/90">
+                  <li>Offer & Positioning</li>
+                  <li>Marketing</li>
+                  <li>Sales</li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-accent mb-2">
+                  Keep Clients
+                </div>
+                <ul className="space-y-1.5 text-sm text-foreground/90">
+                  <li>Onboarding</li>
+                  <li>Delivery</li>
+                  <li>Customer Success & Retention</li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-accent mb-2">
+                  Run the Business
+                </div>
+                <ul className="space-y-1.5 text-sm text-foreground/90">
+                  <li>Team & Leadership</li>
+                  <li>Systems & Automation</li>
+                  <li>Reporting & Analytics</li>
+                  <li>Finance & Admin</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <Link
+              href="/scorecard"
+              className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3.5 rounded-md font-medium hover:opacity-90 transition-opacity"
+            >
+              Start the Scorecard
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <footer className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-6 py-6 text-xs text-muted-foreground">
+          Built by Justin Scales. Find the bottleneck. Build the system. Scale
+          what works.
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }

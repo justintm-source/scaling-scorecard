@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Bottleneck Scorecard
 
-## Getting Started
+A 20-question diagnostic for service businesses. Identifies which of 10 operational pillars is the biggest bottleneck at the user's revenue stage, and prescribes a top-3 fix list. Email gate captures qualified leads.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + TypeScript + Tailwind 4
+- Recharts (radar chart)
+- Supabase (email capture)
+- Vercel (hosting)
+
+## Local setup
 
 ```bash
+npm install
+cp .env.example .env.local
+# fill in NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (optional for local)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app works without Supabase configured. Submissions are logged to the server console instead of persisted.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a new Supabase project at https://supabase.com
+2. In the SQL editor, paste and run `supabase/schema.sql`
+3. Copy the project URL and `anon` public key into `.env.local`
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# from project root
+vercel
+# follow prompts; set the two NEXT_PUBLIC_SUPABASE_* env vars in the Vercel dashboard
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  page.tsx              landing page
+  scorecard/page.tsx    20-question form + results (client component)
+  api/submit/route.ts   email capture endpoint
+components/
+  RadarChart.tsx        pillar score radar
+lib/
+  questions.ts          20 questions + 10 pillars + 5 stages
+  weights.ts            stage weighting matrix
+  diagnoses.ts          10 diagnosis paragraphs + action lines + hero copy
+  scoring.ts            scoring engine
+  supabase.ts           Supabase client
+  types.ts              shared types
+supabase/
+  schema.sql            run once in Supabase SQL editor
+```
 
-## Deploy on Vercel
+## The scoring model
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 20 questions, 2 per pillar, 1-5 Likert scale
+- Per-pillar score = `((sum - 2) / 8) * 100` → 0-100
+- Stage weighting: each pillar gets a weight (1, 2, or 3) based on revenue stage
+- Top bottleneck = pillar with the highest `weight × (100 - score)`
+- Overall = stage-weighted average across all 10 pillars
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `lib/weights.ts` for the full stage-to-pillar weighting matrix.
