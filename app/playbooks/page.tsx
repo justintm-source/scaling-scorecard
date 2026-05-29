@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { PILLARS } from "@/lib/questions";
+import Wordmark from "@/components/Wordmark";
 
 export const metadata = {
-  title: "The Bottleneck Playbooks | Justin Scales",
+  title: "The Bottleneck Playbooks | ABO",
   description:
     "Ten playbooks for the ten pillars every service business runs on. Each one is the operator's guide to fixing a specific bottleneck at your stage.",
 };
@@ -18,9 +19,8 @@ export default function PlaybooksIndex() {
     <main className="min-h-screen flex flex-col">
       <header className="w-full border-b border-border">
         <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="text-sm font-mono tracking-tight">
-            <span className="text-foreground">justin</span>
-            <span className="text-accent">scales</span>
+          <Link href="/" aria-label="ABO home">
+            <Wordmark />
           </Link>
           <Link
             href="/scorecard"
@@ -32,10 +32,10 @@ export default function PlaybooksIndex() {
       </header>
 
       <section className="flex-1 max-w-4xl mx-auto w-full px-6 py-16">
-        <div className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
+        <div className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
           The Bottleneck Playbooks
         </div>
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">
           Ten playbooks. Ten pillars. The operator's guide.
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-2xl">
@@ -49,7 +49,7 @@ export default function PlaybooksIndex() {
             const pillars = PILLARS.filter((p) => p.category === category);
             return (
               <div key={category}>
-                <div className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
+                <div className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
                   {categoryNames[category]}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -79,7 +79,7 @@ export default function PlaybooksIndex() {
           </p>
           <Link
             href="/scorecard"
-            className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3 rounded-md font-medium hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3 rounded-md font-semibold hover:opacity-90 transition-opacity"
           >
             Take the 5-Minute Scorecard
           </Link>
@@ -87,9 +87,14 @@ export default function PlaybooksIndex() {
       </section>
 
       <footer className="border-t border-border">
-        <div className="max-w-4xl mx-auto px-6 py-6 text-xs text-muted-foreground">
-          Built by Justin Scales. Find the bottleneck. Build the system. Scale
-          what works.
+        <div className="max-w-4xl mx-auto px-6 py-6 text-xs text-muted-foreground flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            © {new Date().getFullYear()} Apex Business Operations. Diagnose
+            bottlenecks. Build systems that scale.
+          </div>
+          <div className="font-mono uppercase tracking-widest">
+            scalewithapex.io
+          </div>
         </div>
       </footer>
     </main>

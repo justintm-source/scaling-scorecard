@@ -7,6 +7,7 @@ import { calculateScore, isQualifiedLead } from "@/lib/scoring";
 import { DIAGNOSIS, ACTION_LINE, OVERALL_HERO } from "@/lib/diagnoses";
 import type { Answers, StageKey } from "@/lib/types";
 import PillarRadar from "@/components/RadarChart";
+import Wordmark from "@/components/Wordmark";
 
 type Step = "intake" | "questions" | "results";
 
@@ -67,11 +68,10 @@ export default function ScorecardPage() {
     <main className="min-h-screen flex flex-col">
       <header className="w-full border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="text-sm font-mono tracking-tight">
-            <span className="text-foreground">justin</span>
-            <span className="text-accent">scales</span>
+          <Link href="/" aria-label="ABO home">
+            <Wordmark />
           </Link>
-          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             {step === "intake" && "Step 1 of 3"}
             {step === "questions" && "Step 2 of 3"}
             {step === "results" && "Your results"}
