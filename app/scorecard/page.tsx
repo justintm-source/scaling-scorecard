@@ -481,12 +481,21 @@ function ResultsStep({
           </>
         ) : (
           <>
-            <h2 className="text-2xl font-semibold mb-2">Check your inbox.</h2>
-            <p className="text-muted-foreground">
-              The {result.topBottleneck.name} Playbook is on its way. While
-              you wait, the top 3 fixes above are the right order to attack
-              this in.
+            <h2 className="text-2xl font-semibold mb-2">
+              Your playbook is ready.
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              The {result.topBottleneck.name} Playbook covers the exact moves,
+              in order, for fixing this at your stage. Open it now. We've also
+              saved your email so we can send the next playbook when you're
+              ready.
             </p>
+            <Link
+              href={`/playbooks/${result.topBottleneck.pillar}`}
+              className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3 rounded-md font-medium hover:opacity-90 transition-opacity"
+            >
+              Open the {result.topBottleneck.name} Playbook →
+            </Link>
           </>
         )}
       </div>
