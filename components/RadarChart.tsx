@@ -38,10 +38,10 @@ export default function PillarRadar({ pillars }: Props) {
     <div className="w-full h-[400px] md:h-[480px]">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} outerRadius="75%">
-          <PolarGrid stroke="#1e3a5f" />
+          <PolarGrid stroke="#262626" />
           <PolarAngleAxis
             dataKey="pillar"
-            tick={{ fill: "#94a3b8", fontSize: 12 }}
+            tick={{ fill: "#a3a3a3", fontSize: 12 }}
           />
           <PolarRadiusAxis
             domain={[0, 100]}
@@ -50,8 +50,8 @@ export default function PillarRadar({ pillars }: Props) {
           />
           <Radar
             dataKey="score"
-            stroke="#2e63eb"
-            fill="#2e63eb"
+            stroke="#e85d26"
+            fill="#e85d26"
             fillOpacity={0.3}
             strokeWidth={2}
           />
